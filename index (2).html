@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little Christmas surprise</title>
+<meta name="claude:search" content="A funny Christmas greeting page for a sweetheart. Open a wrapped gift box, light up a Christmas tree, read silly sweet notes, answer a question with a runaway No button, then get a wish and a reply button.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d2a5c;--ink:#fff6ee;--paper:#ffd9e0;--note:#5a1633;--red:#e8456b;--gold:#ffd166;--green:#2f9e6b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.35rem/1.45 Gaegu,cursive;text-align:center;overflow-x:hidden}
+main{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.2rem;position:relative;z-index:1}
+h1{font-size:2.1rem;line-height:1.15;margin:0}p{margin:0}
+button,.btn{font:700 1.25rem Gaegu,cursive;border:0;border-radius:2rem;padding:.6rem 1.5rem;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+#scene{position:relative;width:min(100%,24rem)}#tree{display:block;width:100%;border-radius:1.2rem}#lights circle{fill:#566}
+#santa{animation:fly 6s linear infinite}@keyframes fly{from{transform:translate(-170px,80px)}to{transform:translate(380px,20px)}}
+#name{position:absolute;top:8%;right:3%;width:52%;font-size:2rem;font-weight:700;color:#fff;text-shadow:0 0 8px #ff5c8a,0 0 18px #ff5c8a;animation:pop 1.2s ease-out}@keyframes pop{from{transform:scale(0)}}
+.lit #lights circle{animation:blink 1s infinite alternate}.lit #lights circle:nth-of-type(odd){animation-delay:.5s}
+@keyframes blink{0%{fill:var(--gold)}100%{fill:var(--red)}}
+#gift{background:none;padding:0;width:6rem;height:6rem;position:absolute;left:54%;bottom:4%;animation:shake 1.4s infinite}
+#gift i{position:absolute;display:block;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--red)}
+#box{left:.6rem;right:.6rem;bottom:0;height:3.5rem;border-radius:0 0 .5rem .5rem}
+#lid{left:0;right:0;top:1.6rem;height:1.2rem;border-radius:.4rem;box-shadow:0 4px 0 #0003;transition:transform .6s,opacity .6s}
+#gift b{position:absolute;top:-.6rem;left:0;right:0;font-size:2.4rem}
+#gift.open{animation:none}.open #lid{transform:translate(4rem,-6rem) rotate(50deg);opacity:0}.open b{display:none}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-8deg)}88%{transform:rotate(8deg)}}
+#note{background:var(--paper);color:var(--note);padding:1.2rem;border-radius:1.2rem;width:min(100%,22rem);font-size:1.5rem}
+#row{display:flex;gap:1rem;justify-content:center;align-items:center;min-height:4rem}
+#no{background:#6b759c;position:relative;transition:transform .2s}
+[hidden]{display:none!important}
+.beg{animation:beg .6s ease-in-out infinite alternate}@keyframes beg{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1) rotate(3deg);box-shadow:0 0 20px #ff8fab}}
+#no.tiny{position:fixed;right:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));opacity:.6}
+.f{z-index:6;position:fixed;top:-2rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#gift,.lit #lights circle{animation:none}.f{display:none}}
+#gift{animation:fallbox 1.4s 2.8s cubic-bezier(.4,0,.6,1.3) both,shake 1.4s 4.2s infinite}#gift.open{animation:none}
+@keyframes fallbox{from{bottom:68%;opacity:0}15%{opacity:1}to{bottom:4%;opacity:1}}
+#gift b{font-size:2.4rem}
+#prize{position:absolute;bottom:6%;right:3%;display:flex;align-items:flex-end;font-size:2.2rem}#prize span{animation:jump .9s cubic-bezier(.2,1.6,.5,1) both}#prize span:nth-child(2){font-size:4rem;animation-delay:.3s}#prize span:nth-child(3){animation-delay:.6s}#prize span:nth-child(4){animation-delay:.9s}
+@keyframes jump{from{transform:translateY(3rem) scale(0)}}
+@media(prefers-reduced-motion:reduce){#gift,#prize span{animation:none}}
+#box::after{content:'?';position:absolute;left:0;right:0;top:.2rem;font-size:2.4rem;color:#fff;text-shadow:0 0 6px #000}
+.open #lid{transform:translateY(-3.5rem) rotate(-14deg);opacity:1;transition:transform 1.4s}
+#beam{position:absolute;left:calc(54% + 3rem);bottom:calc(4% + 3rem);width:12rem;height:11rem;margin-left:-6rem;pointer-events:none;transform-origin:50% 100%;background:repeating-conic-gradient(from -60deg at 50% 100%,#fff3b0cc 0 7deg,#fff3b033 7deg 15deg);clip-path:polygon(42% 100%,0 0,100% 0,58% 100%);-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%);animation:beam 3.2s both}
+@keyframes beam{0%{transform:scale(.1);opacity:0}30%,75%{transform:scale(1);opacity:1}100%{opacity:0}}
+#name{font:400 2.3rem/1.15 'Great Vibes',cursive;color:#ffe7b0;text-shadow:0 0 6px #d9a441,0 2px 4px #000}
+#wait{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.5rem}
+#night{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#030716,#1d2a5c 70%,#34508a)}
+#night i{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));right:1rem;width:4.5rem;height:4.5rem;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff,#fff3c4 60%,#f3dc8c);box-shadow:0 0 20px 8px #fff3c4aa,0 0 70px 30px #fff3c455}
+#night b{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.2}}
+#wait{background:none!important}
+#clock{font-size:3rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="wait" hidden><h1>Something is coming for you 🎅</h1><div id="clock"></div><p>No peeking, cutie 🙈</p></div>
+<div id="night" aria-hidden="true"><i></i></div>
+<main>
+<h1 id="h">Santa is busy. I’m the delivery boy 🎅</h1>
+<div id="scene">
+<svg id="tree" viewBox="0 0 360 320" role="img" aria-label="Snowy night with a Christmas tree and Santa’s sleigh">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050a24"/><stop offset="1" stop-color="#2c4a7c"/></linearGradient><radialGradient id="glow"><stop stop-color="#fffbe6"/><stop offset=".35" stop-color="#fdf0b8" stop-opacity=".9"/><stop offset="1" stop-color="#fdf0b8" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="320" fill="url(#sky)"/><g id="stars" fill="#fff"></g><circle cx="292" cy="62" r="58" fill="url(#glow)"/><circle cx="292" cy="62" r="24" fill="#fff3c4"/>
+<path fill="#8fa6c9" d="M0 250Q80 205 170 245T360 230V320H0z"/><path fill="#eef4ff" d="M0 278Q90 250 190 275T360 265V320H0z"/>
+<path fill="#5b3a26" d="M140 250h14v36h-14z"/><g id="needles" fill="none" stroke-linecap="round"></g><g id="lights"></g>
+<path fill="#ffd166" d="m147 36 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z"/>
+<g id="santa">
+<path stroke="#c9a227" fill="none" d="M38 30 82 29 122 27"/>
+<g id="deer" fill="#6b4226" stroke="#6b4226" stroke-width="2.5" stroke-linecap="round"><ellipse cx="88" cy="32" rx="13" ry="6"/><path fill="none" d="m80 36-8 12m12-10-2 13m14-13 8 11m-4-14 13 7M98 30l8-10"/><ellipse cx="109" cy="18" rx="6" ry="4"/><path fill="none" stroke="#d9b98c" stroke-width="1.5" d="m106 14-3-10-5-2m7 7 5-7m1 12 3-10 5-2"/><circle cx="115" cy="19" r="2" fill="#f33" stroke="none"/></g>
+<use href="#deer" x="40" y="-4"/>
+<path fill="#a4142c" d="M2 22q4 24 24 22h24q8-4 6-18l-12 8H22Q16 20 2 22z"/><path fill="none" stroke="#ffd166" stroke-width="2.5" d="M4 50h48q10 0 9-9"/>
+<circle cx="13" cy="23" r="9" fill="#7a5230"/><path fill="#d61f3c" d="M22 36q0-22 14-20t9 20z"/><circle cx="34" cy="12" r="6" fill="#f2c4a0"/><path fill="#fff" d="M28 14q6 14 13 0z"/><path fill="#d61f3c" d="M27 9q5-12 16 0z"/><circle cx="26" cy="9" r="3" fill="#fff"/>
+</g>
+</svg>
+<button id="gift" aria-label="Open your gift"><b>🎀</b><i id="box"></i><i id="lid"></i></button>
+<div id="prize" hidden><span>💐</span><span>🧸</span><span>💍</span><span>🍫</span></div>
+<div id="name" hidden>Love you<br>Shilpa.. 😘🩷</div>
+</div>
+<div id="note" aria-live="polite">A gift for you from Santa 🎅🎁<br>Open the box. It does not bite. I checked twice.</div>
+<div id="row"><button id="next" hidden>Next</button><button id="no" hidden>No 😤</button></div>
+</main>
+<script>
+const notes=[
+"Surprise! Your gift is… ME. No returns, no exchange 😁",
+"I wanted to buy you the moon, but delivery said “out of stock” 🌚",
+"You’re cute. Suspiciously cute. Santa has opened an investigation 🕵️",
+"I’d share my last piece of cake with you. A small bite. Very small 🍰",
+"Serious question: will you stay my Christmas girl forever? 🥺"];
+const PHONE='916297126354';
+let i=-1,dodges=0;
+const rnd=(a,b)=>a+Math.random()*(b-a),el=id=>document.getElementById(id);
+let st='',nd='',lt='';
+for(let k=0;k<60;k++)st+=`<circle cx="${rnd(0,360)}" cy="${rnd(0,190)}" r="${rnd(.4,1.4)}"/>`;
+for(let k=0;k<1100;k++){const y=55+Math.pow(Math.random(),.7)*205,w=(y-45)*.4*(.75+((y%38)/38)*.35),d=rnd(-1,1),x=147+d*w;nd+=`<path stroke="${['#0f4a2c','#17663a','#23824a','#10563a'][k%4]}" stroke-width="2.5" d="M${x} ${y}q${d*6} 2 ${d*9} ${rnd(5,11)}"/>`;if(k%14==0)nd+=`<path stroke="#e8f2ff" stroke-width="1.5" d="M${x} ${y}h${d*5}"/>`}
+for(let k=0;k<30;k++){const y=80+k*6,w=(y-50)*.34;lt+=`<circle cx="${147+rnd(-w,w)}" cy="${y}" r="3.2"/>`}
+el('stars').innerHTML=st;el('needles').innerHTML=nd;el('lights').innerHTML=lt;
+const $=id=>document.getElementById(id);
+function drop(c,n){for(let k=0;k<n;k++){const e=document.createElement('span');e.className='f';e.textContent=c;e.style.left=Math.random()*95+'vw';e.style.animationDuration=4+Math.random()*5+'s';document.body.appendChild(e);e.onanimationend=()=>e.remove()}}
+setInterval(()=>drop('❄',1),180);
+for(let k=0;k<140;k++){const b=document.createElement('b'),z=Math.random()*2+1;b.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*2}s`;document.getElementById('night').appendChild(b)}
+function show(){$('note').textContent=notes[++i];if(i==notes.length-1){$('next').textContent='Yes 🥰';$('no').hidden=false}}
+let taps=0;
+$('gift').onclick=()=>{const g=$('gift'),f=Math.min(++taps,3)*5;
+g.animate([0,-f,f,-f,f,0].map(r=>({transform:`rotate(${r}deg) scale(${1+taps*.08})`})),{duration:700,fill:'forwards'});
+if(taps==1){$('note').textContent='Hmm… something moved inside 👀 Tap again.';return}
+if(taps==2){$('note').textContent='It’s warm… and it has a heartbeat?! 💓 One more tap.';return}
+g.disabled=true;$('note').textContent='Opening… 🤫';
+setTimeout(()=>{g.classList.add('open');$('tree').classList.add('lit');const l=document.createElement('div');l.id='beam';$('scene').appendChild(l);
+setTimeout(()=>{$('note').textContent='Oops! Nothing inside 🙊 Don’t ask for other gifts, because the gift is ME 😁';$('next').hidden=false},1800);
+setTimeout(()=>{g.hidden=true;l.remove()},3200)},900)};
+$('next').onclick=()=>{if(i<notes.length-1){show();return}
+if(x<extra.length){if(dodges)extra[0]='Finally a yes! Santa woke up just to celebrate 🎅💫';$('no').hidden=true;$('next').style.fontSize='';$('h').textContent=dodges?'You said YES! 🥹':'First try YES?! 🥹';$('note').textContent=extra[x++];$('next').textContent=x<extra.length?'Open more 🎀':'Look up ✨';drop('💖',15);return}
+if($('name').hidden){$('prize').hidden=true;$('name').hidden=false;$('h').textContent='Wait… look at the sky ✨';$('note').textContent='Even Santa’s sky knows who my favorite person is.';$('no').hidden=true;$('next').classList.remove('beg');$('next').style.fontSize='';$('next').textContent='One more thing 🤍';drop('💖',40);return}
+$('h').textContent='Merry Christmas';
+$('note').textContent='You are my best gift, this year and every year. May you always smile, may your dreams come true, and may I always be the one annoying you with love. The end… but not of us 💞';
+$('row').innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+PHONE+'?text='+encodeURIComponent('YES! Your Shilpa is yours forever 🥰 Merry Christmas ❤️')+'">Send your reply 💌</a>';
+drop('💖',60)};
+let x=0;
+const extra=['Wait, you said yes so fast! Santa fainted from happiness 🎅💫','Reward 1: a coupon for unlimited hugs. No expiry date 🤗','Reward 2: you pick the movie, I pretend I wanted it too 🎬','Reward 3: the last bite of my food. This is true love 🍕','Reward 4: my promise to make you smile, even on grumpy days 🌷','Reward 5: my lips and your… something 🫣 Guess what? Claim it when we meet 💋'];
+const no=['No? Santa’s reindeer just fainted 🦌','Twice?! My heart needs a bandage 🩹','Three times… look at this face 🥺','I will cry into the Christmas cake 😭🍰','Santa says No is out of stock 🎅','Your finger slipped, right? 🥹','Fine, I will ask again. Cutely 🐣'];
+$('no').onclick=()=>{dodges++;const y=$('next'),n=$('no');y.textContent=dodges==1?'Yes 🥹':'Yes 🥺';y.style.fontSize=1.25+dodges*.2+'rem';n.style.fontSize=1.25-dodges*.14+'rem';n.style.padding='.5em 1.1em';if(dodges==6){y.textContent='Plz yes baby 🥺';y.classList.add('beg');n.textContent='no';n.className='tiny';n.style.fontSize='.7rem';$('note').textContent='Baby not more no plz 😭🥺'}else if(dodges>6){y.textContent='Yes plz 😭';n.hidden=true}else $('note').textContent=no[dodges-1]};
+const open_at=new Date(2026,11,25,0,0,0);
+if(Date.now()<open_at&&location.hash!='#test'){
+el('wait').hidden=false;document.querySelector('main').style.visibility='hidden';
+const tick=()=>{const t=Math.ceil((open_at-Date.now())/1000);
+if(t<=0){clearInterval(timer);el('wait').hidden=true;document.querySelector('main').style.visibility='';const g=el('gift');g.style.animation='none';void g.offsetWidth;g.style.animation='';drop('💖',40);return}
+el('clock').textContent=[t/3600,t/60%60,t%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(' : ')};
+const timer=setInterval(tick,1000);tick()}
+</script>
+<style>
+#mute{position:fixed;left:.6rem;top:calc(.6rem + env(safe-area-inset-top,0px));z-index:7;padding:.3rem .7rem}
+#extras{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.orn{display:flex;gap:.7rem;justify-content:center}.orn button{background:none;padding:0;animation:swing 2.5s ease-in-out infinite alternate;transform-origin:top}
+.orn button:before{content:'';display:block;width:2px;height:1.5rem;margin:auto;background:#ffd166}
+.orn img{width:5.8rem;height:5.8rem;border-radius:50%;object-fit:cover;border:4px solid #ffd166;box-shadow:0 0 14px #ffd166}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.pop{position:fixed;inset:0;z-index:8;background:#050a24ee;display:flex;align-items:center;justify-content:center;padding:1rem}
+.pop img{max-width:100%;max-height:90%;border-radius:1rem}
+.pop div{background:var(--paper);color:var(--note);border-radius:1rem;padding:1.3rem;max-width:22rem;white-space:pre-line}
+</style>
+<button id="mute" hidden>🔊</button>
+<script>
+const PHOTOS=[];
+const LETTER=`My Shilpa,
+This little page is small, but what I feel for you is not. Thank you for every smile, every fight and every sweet moment. Stay happy, stay mine.
+Merry Christmas 🩷`;
+const why=['Your smile 😊','The way you care 🤍','Your cute angry face 😤','How you make me laugh 😂','Because you are you 🩷'];
+let ac,vol,beat=0,r=0,done=false;
+function music(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();vol=ac.createGain();vol.connect(ac.destination);el('mute').hidden=false;
+const m=[523,659,784,659,880,784,659,587,523,587,659,784,698,659,587,523];
+setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=m[beat++%m.length];g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g).connect(vol);o.start(t);o.stop(t+.8)},420)}
+el('mute').onclick=()=>{vol.gain.value=vol.gain.value?0:1;el('mute').textContent=vol.gain.value?'🔊':'🔇'};
+el('gift').addEventListener('click',music);
+function pop(node){const d=document.createElement('div');d.className='pop';d.appendChild(node);d.onclick=()=>d.remove();document.body.appendChild(d)}
+function card(t){const d=document.createElement('div');d.textContent=t;pop(d)}
+el('tree').addEventListener('click',()=>{if(el('tree').classList.contains('lit'))card('Why I love you:\n'+why[r++%why.length])});
+el('next').addEventListener('click',()=>{if(done||!document.querySelector('#row a'))return;done=true;
+const x=document.createElement('div');x.id='extras';
+const o=document.createElement('div');o.className='orn';
+PHOTOS.forEach((src,k)=>{const b=document.createElement('button'),i=new Image();i.src=src;i.alt='Our memory '+(k+1);i.style.objectPosition=['50% 18%','50% 28%','50% 12%'][k];b.appendChild(i);b.onclick=()=>{const f=new Image();f.src=src;pop(f)};o.appendChild(b)});
+x.appendChild(o);
+const l=document.createElement('button');l.textContent='Secret letter 💌';l.onclick=()=>card(LETTER);x.appendChild(l);
+const p=document.createElement('p');p.textContent='Tap the tree lights too. Now pick one coupon:';x.appendChild(p);
+['Unlimited hugs 🤗','Movie date 🎬','Food treat 🍰'].forEach(c=>{const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.textContent=c;a.href='https://wa.me/'+(typeof PHONE=='string'?PHONE:'')+'?text='+encodeURIComponent('I want my coupon: '+c);x.appendChild(a)});
+document.querySelector('main').appendChild(x)});
+</script>
+<style>#night i{display:none}body:has(#wait:not([hidden])) #night i{display:block}</style>
+</body>
+</html>
